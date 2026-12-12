@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAILY CAR | 자동차 용품 &amp; 파츠 스토어</title>
+  <style>
+    :root {
+      --bg-main: #0a0a0b;
+      --bg-card: #141417;
+      --bg-elevated: #1c1c21;
+      --border-color: #27272e;
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1aa;
+      --accent: #ff6b00;
+      --accent-hover: #ff8533;
+      --accent-soft: rgba(255, 107, 0, 0.14);
+      --danger: #ef4444;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 40px;
+      }
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 10, 11, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #000;
+      font-weight: 900;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    /* Header Cart Button */
+    .cart-summary-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+      font-family: inherit;
+    }
+
+    .cart-summary-btn:hover {
+      border-color: var(--accent);
+      background: #222228;
+    }
+
+    .cart-icon-wrap {
+      display: flex;
+      align-items: center;
+    }
+
+    .cart-count-badge {
+      background: var(--accent);
+      color: #000;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-header-total {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    @media (max-width: 480px) {
+      .cart-header-label {
+        display: none;
+      }
+    }
+
+    /* Hero Banner */
+    .hero {
+      max-width: 1200px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, #17171b 0%, #0f0f12 65%, rgba(255, 107, 0, 0.18) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-size: clamp(21px, 4vw, 31px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 620px;
+    }
+
+    /* Search & Sort Toolbar */
+    .controls-section {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-sort-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .search-sort-row {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-secondary);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 40px 0 42px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input::placeholder {
+      color: #71717a;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .search-clear-btn:hover {
+      color: var(--text-primary);
+      background: #2e2e36;
+    }
+
+    .sort-select {
+      height: 44px;
+      padding: 0 36px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      transition: border-color 0.2s;
+    }
+
+    .sort-select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Category Filter */
+    .filter-list {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filter-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: #3f3f46;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Product Grid */
+    .main-container {
+      max-width: 1200px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+
+    .section-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 520px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 880px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 1140px) {
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .empty-search {
+      grid-column: 1 / -1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .empty-search p {
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .reset-filter-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--accent);
+      color: #000;
+      font-size: 13px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Product Card */
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .product-card.color-framed {
+      border-color: var(--selected-color, var(--border-color));
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--selected-color, transparent) 38%, transparent);
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .product-image-box {
+      position: relative;
+      background: #1a1a20;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-bottom: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .product-card.color-framed .product-image-box {
+      border-bottom-color: var(--selected-color, var(--border-color));
+      box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--selected-color, transparent) 70%, transparent);
+    }
+
+    .product-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-photo {
+      transform: scale(1.05);
+    }
+
+    /* 선택한 색상의 틴트 오버레이 */
+    .photo-color-tint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 50% 45%,
+        var(--selected-color, transparent) 0%,
+        color-mix(in srgb, var(--selected-color, transparent) 70%, #000) 100%
+      );
+      opacity: var(--tint-opacity, 0.24);
+      mix-blend-mode: color;
+      transition: background 0.25s ease, opacity 0.25s ease;
+    }
+
+    .photo-color-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        color-mix(in srgb, var(--selected-color, transparent) 24%, rgba(10, 10, 12, 0.78)) 0%,
+        rgba(10, 10, 12, 0.04) 48%,
+        rgba(10, 10, 12, 0.22) 100%
+      );
+      transition: background 0.25s ease;
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 10, 12, 0.72) 0%, rgba(10, 10, 12, 0.04) 45%, rgba(10, 10, 12, 0.22) 100%);
+      pointer-events: none;
+    }
+
+    .product-cat-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: rgba(10, 10, 12, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .photo-option-chip {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #f4f4f5;
+      background: rgba(10, 10, 12, 0.84);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .photo-color-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .fallback-svg {
+      width: 100px;
+      height: 100px;
+      opacity: 0.9;
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .product-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.38;
+    }
+
+    .product-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    .product-price span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-left: 2px;
+    }
+
+    /* Option Section */
+    .option-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .option-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .selected-option-name {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+      padding: 0;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .swatch-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--accent);
+    }
+
+    .spec-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .spec-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .spec-btn:hover {
+      color: var(--text-primary);
+      border-color: #3f3f46;
+    }
+
+    .spec-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Add to Cart Button */
+    .add-btn {
+      width: 100%;
+      margin-top: 4px;
+      min-height: 44px;
+      padding: 11px 14px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #000;
+      font-size: 14px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.18s, transform 0.1s;
+    }
+
+    .add-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .add-btn:active {
+      transform: scale(0.98);
+    }
+
+    .add-btn.added {
+      background: #22c55e;
+      color: #000;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translate(-50%, 24px);
+      z-index: 80;
+      width: calc(100% - 32px);
+      max-width: 420px;
+      background: #18181c;
+      border: 1px solid var(--accent);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    @media (min-width: 768px) {
+      .toast {
+        bottom: 24px;
+        left: auto;
+        right: 24px;
+        transform: translateY(24px);
+      }
+
+      .toast.show {
+        transform: translateY(0);
+      }
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 768px) {
+      .toast.show {
+        transform: translateY(0);
+      }
+    }
+
+    .toast-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .toast-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #000;
+      font-size: 13px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .toast-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .toast-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-action-btn {
+      flex-shrink: 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .toast-action-btn:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    /* Mobile Sticky Bottom Cart Bar */
+    .mobile-cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: rgba(20, 20, 23, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-color);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-cart-bar {
+        display: none;
+      }
+    }
+
+    .mobile-cart-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-cart-count {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .mobile-cart-total {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .mobile-open-cart-btn {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Cart Drawer Modal */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 420px;
+      background: #111114;
+      border-left: 1px solid var(--border-color);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .empty-cart {
+      margin: auto;
+      text-align: center;
+      color: var(--text-secondary);
+      padding: 40px 16px;
+    }
+
+    .empty-cart p {
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .cart-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cart-item-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+      background: #1a1a20;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .cart-item-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .cart-item-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .remove-item-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 6px;
+      flex-shrink: 0;
+    }
+
+    .remove-item-btn:hover {
+      color: var(--danger);
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 28px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover {
+      background: #272730;
+    }
+
+    .qty-value {
+      min-width: 28px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .cart-item-subtotal {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .drawer-footer {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border-color);
+      background: #141418;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .summary-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .summary-total-row .total-price {
+      color: var(--accent);
+      font-size: 20px;
+    }
+
+    .clear-cart-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .clear-cart-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .demo-notice {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* Footer */
+    .footer {
+      max-width: 1200px;
+      margin: 44px auto 0;
+      padding: 24px 16px 12px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <div class="brand-badge">DC</div>
+        <div class="brand-text">
+          <span class="brand-name">DAILY CAR</span>
+          <span class="brand-sub">AUTOMOTIVE PARTS &amp; FLUIDS</span>
+        </div>
+      </a>
+
+      <button class="cart-summary-btn" id="openCartHeaderBtn" type="button" aria-label="장바구니 열기">
+        <span class="cart-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </span>
+        <span class="cart-header-label">장바구니</span>
+        <span class="cart-count-badge" id="headerCartCount">0</span>
+        <span class="cart-header-total" id="headerCartTotal">0원</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-box">
+      <span class="hero-tag">DAILY CAR GARAGE</span>
+      <h1 class="hero-title">오일 케미컬부터 단조휠·스포일러까지<br />내 차를 위한 프리미엄 파츠 스토어</h1>
+      <p class="hero-desc">오일류는 점도·규격 옵션을, 휠·캘리퍼·스포일러 등 외장/실내 파츠는 원하는 색상을 선택해 장바구니에 담아보세요.</p>
+    </div>
+  </section>
+
+  <!-- Search, Sort & Category Controls -->
+  <section class="controls-section" aria-label="검색 및 정렬 필터">
+    <div class="search-sort-row">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="상품명 또는 카테고리 검색 (예: 엔진오일, 단조휠, 스포일러)"
+          autocomplete="off"
+        />
+        <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="검색어 지우기">&times;</button>
+      </div>
+
+      <select id="sortSelect" class="sort-select" aria-label="상품 정렬">
+        <option value="default">추천순</option>
+        <option value="price-asc">낮은 가격순</option>
+        <option value="price-desc">높은 가격순</option>
+      </select>
+    </div>
+
+    <div class="filter-list" id="filterList">
+      <button class="filter-btn active" data-category="전체" type="button">전체</button>
+      <button class="filter-btn" data-category="오일/케미컬" type="button">오일/케미컬</button>
+      <button class="filter-btn" data-category="휠/브레이크" type="button">휠/브레이크</button>
+      <button class="filter-btn" data-category="익스테리어" type="button">익스테리어</button>
+      <button class="filter-btn" data-category="인테리어/전장" type="button">인테리어/전장</button>
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <main class="main-container">
+    <div class="section-meta">
+      <span id="productCountText">총 12개 상품</span>
+      <span>옵션 선택 후 담기 클릭</span>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <strong>DAILY CAR</strong>
+    <span>본 페이지는 예시 데이터로 구성된 데모 쇼핑몰이며, 실제 결제 및 로그인 기능은 제공되지 않습니다.</span>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastNotification" role="status" aria-live="polite">
+    <div class="toast-content">
+      <div class="toast-check">✓</div>
+      <div class="toast-text">
+        <span class="toast-title" id="toastTitle">장바구니에 담았습니다</span>
+        <span class="toast-sub" id="toastSub">상품명</span>
+      </div>
+    </div>
+    <button type="button" class="toast-action-btn" id="toastViewCartBtn">장바구니</button>
+  </div>
+
+  <!-- Mobile Sticky Cart Bar -->
+  <div class="mobile-cart-bar">
+    <div class="mobile-cart-info">
+      <span class="mobile-cart-count">장바구니 <strong id="mobileCartCount">0</strong>개</span>
+      <span class="mobile-cart-total" id="mobileCartTotal">0원</span>
+    </div>
+    <button class="mobile-open-cart-btn" id="openCartMobileBtn" type="button">장바구니 보기</button>
+  </div>
+
+  <!-- Cart Slide-over Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="장바구니 상세">
+    <div class="drawer-header">
+      <h2 class="drawer-title">
+        장바구니
+        <span class="cart-count-badge" id="drawerCartCount">0</span>
+      </h2>
+      <button class="close-btn" id="closeCartBtn" type="button" aria-label="닫기">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>선택 상품 수량</span>
+        <span id="drawerSummaryQty">0개</span>
+      </div>
+      <div class="summary-total-row">
+        <span>합계 금액</span>
+        <span class="total-price" id="drawerSummaryTotal">0원</span>
+      </div>
+      <button class="clear-cart-btn" id="clearCartBtn" type="button">장바구니 비우기</button>
+      <p class="demo-notice">* 장바구니 내역은 브라우저에 자동 저장되며, 실제 결제·로그인 기능은 포함되어 있지 않습니다.</p>
+    </div>
+  </aside>
+
+  <script>
+    const STORAGE_KEY = "daily_car_cart_v1";
+
+    const products = [
+      {
+        id: 1,
+        name: "100% 풀 신세틱 합성 엔진오일 (4L)",
+        category: "오일/케미컬",
+        price: 58000,
+        image: "https://images.unsplash.com/photo-1635437536607-b8572f443763?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        optionType: "spec",
+        optionLabel: "점도 선택",
+        options: [
+          { name: "5W-30 (표준)", price: 58000 },
+          { name: "0W-20 (하이브리드)", price: 60000 },
+          { name: "5W-40 (터보/고출력)", price: 64000 }
+        ]
+      },
+      {
+        id: 2,
+        name: "프리미엄 자동변속기 미션오일 (4L)",
+        category: "오일/케미컬",
+        price: 64000,
+        image: "https://images.unsplash.com/photo-1590227763209-821c686b932f?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        optionType: "spec",
+        optionLabel: "변속기 규격",
+        options: [
+          { name: "ATF 6~8속", price: 64000 },
+          { name: "DCT / DSG 전용", price: 72000 },
+          { name: "CVT 전용", price: 66000 }
+        ]
+      },
+      {
+        id: 3,
+        name: "고비점 레이싱 브레이크액 (1L)",
+        category: "오일/케미컬",
+        price: 24000,
+        image: "https://images.unsplash.com/photo-1613214293055-5678e2f6d7de?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        optionType: "spec",
+        optionLabel: "규격 선택",
+        options: [
+          { name: "DOT 4", price: 24000 },
+          { name: "DOT 4 LV", price: 28000 },
+          { name: "DOT 5.1 레이싱", price: 34000 }
+        ]
+      },
+      {
+        id: 4,
+        name: "19인치 10-스포크 경량 단조휠 (1EA)",
+        category: "휠/브레이크",
+        price: 520000,
+        image: "https://images.unsplash.com/photo-1770327714979-f662b6e711f2?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        optionType: "color",
+        optionLabel: "색상 선택",
+        options: [
+          { name: "샴페인 골드", hex: "#d97706", price: 520000 },
+          { name: "시그니처 오렌지", hex: "#ff6b00", price: 540000 },
+          { name: "머신드 실버", hex: "#cbd5e1", price: 520000 },
+          { name: "글로스 블랙", hex: "#222226", price: 520000 }
+        ]
+      },
+      {
+        id: 5,
+        name: "모노블럭 다크 스포크 단조휠 (1EA)",
+        category: "휠/브레이크",
+        price: 490000,
+        image: "https://images.unsplash.com/photo-1751682626690-0aebd7412816?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        optionType: "color",
+        optionLabel: "색상 선택",
+        options: [
+          { name: "건메탈 블랙", hex: "#383842", price: 490000 },
+          { name: "트랙 레드", hex: "#dc2626", price: 510000 },
+          { name: "레이싱 오렌지", hex: "#ff6b00", price: 510000 },
+          { name: "다이아몬드 실버", hex: "#e2e8f0", price: 490000 }
+        ]
+      },
+      {
+        id: 6,
+        name: "6P 모노블럭 브레이크 캘리퍼 & 로터 키트",
+        category: "휠/브레이크",
+        price: 380000,
+        image: "https://images.unsplash.com/photo-1761040100230-8c8e6fc64638?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        optionType: "color",
+        optionLabel: "색상 선택",
+        options: [
+          { name: "트랙 레드", hex: "#dc2626", price: 380000 },
+          { name: "파이어 오렌지", hex: "#ff6b00", price: 380000 },
+          { name: "네온 옐로우", hex: "#eab308", price: 380000 },
+          { name: "아노다이징 블랙", hex: "#27272a", price: 380000 }
+        ]
+      },
+      {
+        id: 7,
+        name: "GT3 스타일 카본 리어 윙 스포일러",
+        category: "익스테리어",
+        price: 340000,
+        image: "https://images.unsplash.com/photo-1775407493731-b83766b93d21?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        optionType: "color",
+        optionLabel: "색상 선택",
+        options: [
+          { name: "펄 화이트", hex: "#e4e4e7", price: 340000 },
+          { name: "글로스 카본", hex: "#262626", price: 340000 },
+          { name: "오렌지 윙팁", hex: "#ff6b00", price: 355000 },
+          { name: "레이싱 블루", hex: "#2563eb", price: 355000 }
+        ]
+      },
+      {
+        id: 8,
+        name: "에어로 리얼 카본 리어 스포일러",
+        category: "익스테리어",
+        price: 265000,
+        image: "https://images.unsplash.com/photo-1770172505314-b36c50ba7a56?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        optionType: "color",
+        optionLabel: "색상 선택",
+        options: [
+          { name: "매트 카본", hex: "#27272a", price: 265000 },
+          { name: "시그니처 오렌지", hex: "#ff6b00", price: 275000 },
+          { name: "코발트 블루", hex: "#2563eb", price: 275000 }
+        ]
+      },
+      {
+        id: 9,
+        name: "LED 턴시그널 사이드 미러 커버",
+        category: "익스테리어",
+        price: 54000,
+        image: "https://images.unsplash.com/photo-1777015287014-ad97f0b32710?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        optionType: "color",
+        optionLabel: "색상 선택",
+        options: [
+          { name: "크림슨 레드", hex: "#dc2626", price: 54000 },
+          { name: "글로스 블랙", hex: "#262626", price: 54000 },
+          { name: "파이어 오렌지", hex: "#ff6b00", price: 54000 },
+          { name: "펄 화이트", hex: "#e4e4e7", price: 54000 }
+        ]
+      },
+      {
+        id: 10,
+        name: "초광각 QHD 2채널 블랙박스",
+        category: "인테리어/전장",
+        price: 189000,
+        image: "https://images.unsplash.com/photo-1716738547734-fb7cb39c5b2e?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        optionType: "spec",
+        optionLabel: "메모리 용량",
+        options: [
+          { name: "32GB", price: 189000 },
+          { name: "64GB", price: 209000 },
+          { name: "128GB", price: 229000 }
+        ]
+      },
+      {
+        id: 11,
+        name: "대시보드 스마트폰 거치대 (15W 무선충전)",
+        category: "인테리어/전장",
+        price: 39000,
+        image: "https://images.unsplash.com/photo-1717538851771-3e2e7cabb139?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        optionType: "color",
+        optionLabel: "색상 선택",
+        options: [
+          { name: "스페이스 블랙", hex: "#27272a", price: 39000 },
+          { name: "오렌지 링", hex: "#ff6b00", price: 39000 },
+          { name: "메탈 실버", hex: "#94a3b8", price: 39000 }
+        ]
+      },
+      {
+        id: 12,
+        name: "리모트 스마트키 보호 케이스",
+        category: "인테리어/전장",
+        price: 24000,
+        image: "https://images.unsplash.com/photo-1790707027083-249f0a328e5c?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        optionType: "color",
+        optionLabel: "색상 선택",
+        options: [
+          { name: "카본 블랙", hex: "#27272a", price: 24000 },
+          { name: "시그니처 오렌지", hex: "#ff6b00", price: 24000 },
+          { name: "크림슨 레드", hex: "#b91c1c", price: 24000 },
+          { name: "실버 메탈", hex: "#a1a1aa", price: 24000 }
+        ]
+      }
+    ];
+
+    let activeCategory = "전체";
+    let searchQuery = "";
+    let sortOrder = "default";
+
+    const selectedOptionByProduct = {};
+    products.forEach((p) => {
+      selectedOptionByProduct[p.id] = 0;
+    });
+
+    // localStorage에서 장바구니 불러오기 & 검증
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter((item) => {
+          const product = products.find((p) => p.id === item.productId);
+          return (
+            product &&
+            Number.isInteger(item.optionIndex) &&
+            item.optionIndex >= 0 &&
+            item.optionIndex < product.options.length &&
+            Number.isInteger(item.qty) &&
+            item.qty > 0
+          );
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      } catch (e) {
+        // 스토리지 제한 환경 무시
+      }
+    }
+
+    let cart = loadCart();
+
+    function formatPrice(num) {
+      return num.toLocaleString("ko-KR") + "원";
+    }
+
+    function getSelectedPrice(product) {
+      const idx = selectedOptionByProduct[product.id] ?? 0;
+      const opt = product.options[idx];
+      return opt && opt.price ? opt.price : product.price;
+    }
+
+    function getTintOpacity(hex) {
+      const lowTint = ["#222226", "#262626", "#27272a", "#383842", "#e4e4e7", "#e2e8f0", "#cbd5e1", "#a1a1aa", "#94a3b8"];
+      return lowTint.includes(hex.toLowerCase()) ? "0.14" : "0.42";
+    }
+
+    window.handleImageError = function (imgEl, productId) {
+      const product = products.find((p) => p.id === productId);
+      const optIdx = selectedOptionByProduct[productId] ?? 0;
+      const colorHex = product && product.optionType === "color"
+        ? product.options[optIdx].hex
+        : "#ff6b00";
+
+      const fallback = document.createElement("div");
+      fallback.style.display = "flex";
+      fallback.style.alignItems = "center";
+      fallback.style.justifyContent = "center";
+      fallback.innerHTML = `
+        <svg class="fallback-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="38" stroke="${colorHex}" stroke-width="5"/>
+          <circle cx="50" cy="50" r="14" stroke="#a1a1aa" stroke-width="4"/>
+          <path d="M50 12 V36 M50 64 V88 M12 50 H36 M64 50 H88" stroke="#52525b" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      `;
+      imgEl.replaceWith(fallback);
+    };
+
+    function getFilteredSortedProducts() {
+      const query = searchQuery.trim().toLowerCase();
+
+      let list = products.filter((p) => {
+        const matchCategory = activeCategory === "전체" || p.category === activeCategory;
+        if (!matchCategory) return false;
+        if (!query) return true;
+        return (
+          p.name.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query)
+        );
+      });
+
+      if (sortOrder === "price-asc") {
+        list = [...list].sort((a, b) => getSelectedPrice(a) - getSelectedPrice(b));
+      } else if (sortOrder === "price-desc") {
+        list = [...list].sort((a, b) => getSelectedPrice(b) - getSelectedPrice(a));
+      }
+
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const list = getFilteredSortedProducts();
+
+      document.getElementById("productCountText").textContent = `총 ${list.length}개 상품`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-search">
+            <p>"${searchQuery ? searchQuery : activeCategory}"에 해당하는 상품이 없습니다.</p>
+            <button type="button" class="reset-filter-btn" onclick="resetSearchAndFilters()">전체 상품 보기</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map((product) => {
+        const selectedIdx = selectedOptionByProduct[product.id] ?? 0;
+        const activeOption = product.options[selectedIdx];
+        const currentPrice = activeOption.price ?? product.price;
+        const isColorType = product.optionType === "color";
+
+        const optionsHtml = isColorType
+          ? `<div class="color-swatches" id="options-${product.id}">
+              ${product.options.map((opt, idx) => `
+                <button
+                  type="button"
+                  class="swatch-btn ${idx === selectedIdx ? "active" : ""}"
+                  style="background-color: ${opt.hex};"
+                  title="${opt.name}"
+                  aria-label="${opt.name} 색상 선택"
+                  onclick="selectOption(${product.id}, ${idx})"
+                ></button>
+              `).join("")}
+            </div>`
+          : `<div class="spec-pills" id="options-${product.id}">
+              ${product.options.map((opt, idx) => `
+                <button
+                  type="button"
+                  class="spec-btn ${idx === selectedIdx ? "active" : ""}"
+                  onclick="selectOption(${product.id}, ${idx})"
+                >${opt.name}</button>
+              `).join("")}
+            </div>`;
+
+        const cardClass = isColorType ? "product-card color-framed" : "product-card";
+        const cardStyle = isColorType
+          ? `style="--selected-color: ${activeOption.hex}; --tint-opacity: ${getTintOpacity(activeOption.hex)};"`
+          : "";
+
+        const photoOverlays = isColorType
+          ? `<div class="photo-color-tint"></div><div class="photo-color-glow"></div>`
+          : `<div class="photo-overlay"></div>`;
+
+        const chipDot = isColorType
+          ? `<span class="photo-color-dot" style="background-color: ${activeOption.hex};"></span>`
+          : "";
+
+        return `
+          <article class="${cardClass}" id="card-${product.id}" data-product-id="${product.id}" ${cardStyle}>
+            <div class="product-image-box">
+              <span class="product-cat-badge">${product.category}</span>
+              <img
+                class="product-photo"
+                src="${product.image}"
+                alt="${product.name}"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="handleImageError(this, ${product.id})"
+              />
+              ${photoOverlays}
+              <span class="photo-option-chip" id="photoChip-${product.id}">
+                ${chipDot}
+                <span>${activeOption.name}</span>
+              </span>
+            </div>
+
+            <div class="product-body">
+              <div>
+                <h2 class="product-title">${product.name}</h2>
+                <div class="product-price" id="price-${product.id}">${currentPrice.toLocaleString("ko-KR")}<span>원</span></div>
+              </div>
+
+              <div class="option-section">
+                <div class="option-label-row">
+                  <span>${product.optionLabel}</span>
+                  <span class="selected-option-name" id="optionName-${product.id}">${activeOption.name}</span>
+                </div>
+                ${optionsHtml}
+              </div>
+
+              <button
+                type="button"
+                class="add-btn"
+                id="addBtn-${product.id}"
+                onclick="addToCart(${product.id})"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                장바구니 담기
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.resetSearchAndFilters = function () {
+      searchQuery = "";
+      activeCategory = "전체";
+      sortOrder = "default";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchClearBtn").classList.remove("visible");
+      document.getElementById("sortSelect").value = "default";
+      document.querySelectorAll(".filter-btn").forEach((el) => {
+        el.classList.toggle("active", el.dataset.category === "전체");
+      });
+      renderProducts();
+    };
+
+    window.selectOption = function (productId, optionIndex) {
+      selectedOptionByProduct[productId] = optionIndex;
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const activeOption = product.options[optionIndex];
+      const currentPrice = activeOption.price ?? product.price;
+      const isColorType = product.optionType === "color";
+
+      // 옵션명 & 가격 업데이트
+      const nameEl = document.getElementById(`optionName-${productId}`);
+      if (nameEl) nameEl.textContent = activeOption.name;
+
+      const priceEl = document.getElementById(`price-${productId}`);
+      if (priceEl) priceEl.innerHTML = `${currentPrice.toLocaleString("ko-KR")}<span>원</span>`;
+
+      // 사진 우하단 칩 업데이트
+      const chipEl = document.getElementById(`photoChip-${productId}`);
+      if (chipEl) {
+        const dotHtml = isColorType
+          ? `<span class="photo-color-dot" style="background-color: ${activeOption.hex};"></span>`
+          : "";
+        chipEl.innerHTML = `${dotHtml}<span>${activeOption.name}</span>`;
+      }
+
+      // 색상 틴트 & 테두리 즉시 반영
+      if (isColorType) {
+        const cardEl = document.getElementById(`card-${productId}`);
+        if (cardEl) {
+          cardEl.style.setProperty("--selected-color", activeOption.hex);
+          cardEl.style.setProperty("--tint-opacity", getTintOpacity(activeOption.hex));
+        }
+      }
+
+      // 버튼 active 상태 갱신
+      const optionsWrap = document.getElementById(`options-${productId}`);
+      if (optionsWrap) {
+        Array.from(optionsWrap.children).forEach((btn, idx) => {
+          btn.classList.toggle("active", idx === optionIndex);
+        });
+      }
+    };
+
+    // 담기 완료 토스트 알림
+    let toastTimer = null;
+    function showToast(productName, optionName) {
+      const toast = document.getElementById("toastNotification");
+      document.getElementById("toastTitle").textContent = "장바구니에 담았습니다";
+      document.getElementById("toastSub").textContent = `${productName} (${optionName})`;
+
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    window.addToCart = function (productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const optionIndex = selectedOptionByProduct[productId] ?? 0;
+      const activeOption = product.options[optionIndex];
+
+      const existing = cart.find(
+        (item) => item.productId === productId && item.optionIndex === optionIndex
+      );
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ productId, optionIndex, qty: 1 });
+      }
+
+      saveCart();
+      updateCartUI();
+      showToast(product.name, activeOption.name);
+
+      const btn = document.getElementById(`addBtn-${productId}`);
+      if (btn) {
+        btn.classList.add("added");
+        btn.innerHTML = "✓ 담기 완료";
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(() => {
+          btn.classList.remove("added");
+          btn.innerHTML = `
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            장바구니 담기
+          `;
+        }, 900);
+      }
+    };
+
+    window.changeQty = function (index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+      updateCartUI();
+    };
+
+    window.removeItem = function (index) {
+      cart.splice(index, 1);
+      saveCart();
+      updateCartUI();
+    };
+
+    function updateCartUI() {
+      let totalQty = 0;
+      let totalPrice = 0;
+
+      cart.forEach((item) => {
+        const product = products.find((p) => p.id === item.productId);
+        if (product) {
+          const opt = product.options[item.optionIndex];
+          const unitPrice = opt && opt.price ? opt.price : product.price;
+          totalQty += item.qty;
+          totalPrice += unitPrice * item.qty;
+        }
+      });
+
+      const formattedTotal = formatPrice(totalPrice);
+
+      document.getElementById("headerCartCount").textContent = totalQty;
+      document.getElementById("headerCartTotal").textContent = formattedTotal;
+      document.getElementById("mobileCartCount").textContent = totalQty;
+      document.getElementById("mobileCartTotal").textContent = formattedTotal;
+      document.getElementById("drawerCartCount").textContent = totalQty;
+      document.getElementById("drawerSummaryQty").textContent = `${totalQty}개`;
+      document.getElementById("drawerSummaryTotal").textContent = formattedTotal;
+
+      const container = document.getElementById("cartItemsContainer");
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="empty-cart">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#52525b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <p>장바구니가 비어 있습니다.<br />상품의 옵션을 선택해 담아보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => {
+        const product = products.find((p) => p.id === item.productId);
+        const opt = product.options[item.optionIndex];
+        const unitPrice = opt && opt.price ? opt.price : product.price;
+        const subtotal = unitPrice * item.qty;
+        const dotHtml = product.optionType === "color"
+          ? `<span class="cart-item-dot" style="background-color: ${opt.hex};"></span>`
+          : "";
+
+        return `
+          <div class="cart-item">
+            <div class="cart-item-top">
+              <img
+                class="cart-item-thumb"
+                src="${product.image}"
+                alt="${product.name}"
+                referrerpolicy="no-referrer"
+              />
+              <div class="cart-item-info">
+                <div class="cart-item-name">${product.name}</div>
+                <div class="cart-item-option">
+                  ${dotHtml}
+                  <span>${opt.name} · ${formatPrice(unitPrice)}</span>
+                </div>
+              </div>
+              <button class="remove-item-btn" type="button" onclick="removeItem(${idx})">삭제</button>
+            </div>
+            <div class="cart-item-bottom">
+              <div class="qty-controls">
+                <button class="qty-btn" type="button" onclick="changeQty(${idx}, -1)" aria-label="수량 감소">-</button>
+                <span class="qty-value">${item.qty}</span>
+                <button class="qty-btn" type="button" onclick="changeQty(${idx}, 1)" aria-label="수량 증가">+</button>
+              </div>
+              <div class="cart-item-subtotal">${formatPrice(subtotal)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 검색창 이벤트
+    const searchInput = document.getElementById("searchInput");
+    const searchClearBtn = document.getElementById("searchClearBtn");
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      searchClearBtn.classList.toggle("visible", searchQuery.length > 0);
+      renderProducts();
+    });
+
+    searchClearBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      searchClearBtn.classList.remove("visible");
+      searchInput.focus();
+      renderProducts();
+    });
+
+    // 가격순 정렬 이벤트
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      sortOrder = e.target.value;
+      renderProducts();
+    });
+
+    // 카테고리 필터 이벤트
+    document.getElementById("filterList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+
+      activeCategory = btn.dataset.category;
+      document.querySelectorAll(".filter-btn").forEach((el) => {
+        el.classList.toggle("active", el === btn);
+      });
+      renderProducts();
+    });
+
+    // 장바구니 서랍 열기/닫기
+    const cartDrawer = document.getElementById("cartDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+    function openDrawer() {
+      cartDrawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("toastNotification").classList.remove("show");
+    }
+
+    function closeDrawer() {
+      cartDrawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("openCartHeaderBtn").addEventListener("click", openDrawer);
+    document.getElementById("openCartMobileBtn").addEventListener("click", openDrawer);
+    document.getElementById("toastViewCartBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeCartBtn").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      cart = [];
+      saveCart();
+      updateCartUI();
+    });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
